@@ -12,4 +12,5 @@ const kGreen     = Color(0xFF4CAF50);
 const kOrange    = Color(0xFFFF9800);
 const kRed       = Color(0xFFF44336);
 const kPurple    = Color(0xFF9C27B0);
+const kTeal      = Color(0xFF009688);
 const kDivider   = Color(0xFFEEF2F7);

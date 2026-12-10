@@ -36,9 +36,14 @@ BillStatus _statusFromString(String s) => BillStatus.values.firstWhere(
 class Bill {
   final String id;
   final String billNumber;
-  final String source; // "table" or "direct"
+  final String source; // "table", "direct", or "delivery"
   final String? tableId;
   final String? customerName;
+  final String? deliveryPhone;
+  final String? deliveryAddress;
+  final String? deliveryPartner;
+  final double deliveryCharge;
+  final String? deliveryStatus; // "pending", "preparing", "out_for_delivery", "delivered", "cancelled"
   final String? waiter;
   final List<BillItem> items;
   final double subtotal;
@@ -51,12 +56,22 @@ class Bill {
   final DateTime createdAt;
   final DateTime? paidAt;
 
+  bool get isDelivery =>
+      source == 'delivery' ||
+      (deliveryAddress != null && deliveryAddress!.trim().isNotEmpty) ||
+      (deliveryPhone != null && deliveryPhone!.trim().isNotEmpty);
+
   Bill({
     required this.id,
     required this.billNumber,
     required this.source,
     this.tableId,
     this.customerName,
+    this.deliveryPhone,
+    this.deliveryAddress,
+    this.deliveryPartner,
+    this.deliveryCharge = 0.0,
+    this.deliveryStatus,
     this.waiter,
     required this.items,
     required this.subtotal,
@@ -76,6 +91,11 @@ class Bill {
     source: json['source'] as String? ?? 'direct',
     tableId: json['tableId'] as String?,
     customerName: json['customerName'] as String?,
+    deliveryPhone: json['deliveryPhone'] as String?,
+    deliveryAddress: json['deliveryAddress'] as String?,
+    deliveryPartner: json['deliveryPartner'] as String?,
+    deliveryCharge: (json['deliveryCharge'] as num?)?.toDouble() ?? 0.0,
+    deliveryStatus: json['deliveryStatus'] as String?,
     waiter: json['waiter'] as String?,
     items: (json['items'] as List)
         .map((e) => BillItem.fromJson(e as Map<String, dynamic>))

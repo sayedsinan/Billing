@@ -11,6 +11,10 @@ class BillReceiptPreview extends StatelessWidget {
   final String? tableId;
   final String? waiter;
   final String? customerName;
+  final String? deliveryPhone;
+  final String? deliveryAddress;
+  final String? deliveryPartner;
+  final bool isDelivery;
   final String? billNumber;
   final List<dynamic> items; // List<OrderItem> or List<BillItem>
   final double subtotal;
@@ -27,6 +31,10 @@ class BillReceiptPreview extends StatelessWidget {
     this.tableId,
     this.waiter,
     this.customerName,
+    this.deliveryPhone,
+    this.deliveryAddress,
+    this.deliveryPartner,
+    this.isDelivery = false,
     this.billNumber,
     required this.items,
     required this.subtotal,
@@ -44,6 +52,10 @@ class BillReceiptPreview extends StatelessWidget {
       tableId: bill.tableId,
       waiter: bill.waiter,
       customerName: bill.customerName,
+      deliveryPhone: bill.deliveryPhone,
+      deliveryAddress: bill.deliveryAddress,
+      deliveryPartner: bill.deliveryPartner,
+      isDelivery: bill.isDelivery,
       billNumber: bill.billNumber,
       items: bill.items,
       subtotal: bill.subtotal,
@@ -178,6 +190,20 @@ class BillReceiptPreview extends StatelessWidget {
             ),
           ],
 
+          if (isDelivery) ...[
+            const SizedBox(height: 4),
+            Text(
+              '*** DELIVERY ORDER ***',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontFamily: 'monospace',
+                fontSize: 11.5,
+                fontWeight: FontWeight.w900,
+                color: kTeal,
+              ),
+            ),
+          ],
+
           if (customerName != null && customerName!.isNotEmpty) ...[
             const SizedBox(height: 2),
             Text(
@@ -186,6 +212,46 @@ class BillReceiptPreview extends StatelessWidget {
               style: const TextStyle(
                 fontFamily: 'monospace',
                 fontSize: 11,
+                color: Colors.black87,
+              ),
+            ),
+          ],
+
+          if (deliveryPhone != null && deliveryPhone!.isNotEmpty) ...[
+            const SizedBox(height: 2),
+            Text(
+              'Phone: $deliveryPhone',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontFamily: 'monospace',
+                fontSize: 11,
+                color: Colors.black87,
+              ),
+            ),
+          ],
+
+          if (deliveryPartner != null && deliveryPartner!.isNotEmpty) ...[
+            const SizedBox(height: 2),
+            Text(
+              'Rider/Partner: $deliveryPartner',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontFamily: 'monospace',
+                fontSize: 11,
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
+              ),
+            ),
+          ],
+
+          if (deliveryAddress != null && deliveryAddress!.isNotEmpty) ...[
+            const SizedBox(height: 2),
+            Text(
+              'Address: $deliveryAddress',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontFamily: 'monospace',
+                fontSize: 10.5,
                 color: Colors.black87,
               ),
             ),

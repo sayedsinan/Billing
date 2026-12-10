@@ -172,6 +172,9 @@ class PrintService {
     builder.separator();
 
     builder.line('Bill #${bill.billNumber}', style: centerBold);
+    if (bill.isDelivery) {
+      builder.line('*** DELIVERY ORDER ***', style: centerBold);
+    }
     builder.line(_formatDate(bill.createdAt), style: center);
     builder.separator();
 
@@ -183,6 +186,15 @@ class PrintService {
     }
     if (bill.customerName != null && bill.customerName!.isNotEmpty) {
       builder.item('Customer', bill.customerName!);
+    }
+    if (bill.deliveryPhone != null && bill.deliveryPhone!.isNotEmpty) {
+      builder.item('Phone', bill.deliveryPhone!);
+    }
+    if (bill.deliveryPartner != null && bill.deliveryPartner!.isNotEmpty) {
+      builder.item('Rider/Partner', bill.deliveryPartner!);
+    }
+    if (bill.deliveryAddress != null && bill.deliveryAddress!.isNotEmpty) {
+      builder.line('Addr: ${bill.deliveryAddress!}');
     }
     builder.separator();
 
@@ -539,7 +551,7 @@ class PrintService {
 
     final builder = WPReceiptBuilder(wpPaperSize: WPPaperSize.mm80);
 
-    builder.header('KITCHEN ORDER');
+    builder.header(bill.isDelivery ? 'DELIVERY KOT' : 'KITCHEN ORDER');
     builder.line('Bill #${bill.billNumber}', style: center);
     builder.line(_formatDate(bill.createdAt), style: center);
     builder.separator();
@@ -552,6 +564,15 @@ class PrintService {
     }
     if (bill.customerName != null && bill.customerName!.isNotEmpty) {
       builder.item('Customer', bill.customerName!);
+    }
+    if (bill.deliveryPhone != null && bill.deliveryPhone!.isNotEmpty) {
+      builder.item('Phone', bill.deliveryPhone!);
+    }
+    if (bill.deliveryPartner != null && bill.deliveryPartner!.isNotEmpty) {
+      builder.item('Rider/Partner', bill.deliveryPartner!);
+    }
+    if (bill.deliveryAddress != null && bill.deliveryAddress!.isNotEmpty) {
+      builder.line('Addr: ${bill.deliveryAddress!}');
     }
     builder.separator();
     builder.line('ITEMS', style: centerBold);

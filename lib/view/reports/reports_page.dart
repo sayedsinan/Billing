@@ -964,12 +964,16 @@ class _BillRow extends StatelessWidget {
                               Row(
                                 children: [
                                   Icon(
-                                    bill.source == 'table' ? Icons.table_restaurant_rounded : Icons.shopping_bag_rounded,
+                                    bill.source == 'table'
+                                        ? Icons.table_restaurant_rounded
+                                        : (bill.isDelivery ? Icons.delivery_dining_rounded : Icons.shopping_bag_rounded),
                                     size: 11, color: kTextGray,
                                   ),
                                   const SizedBox(width: 4),
                                   Text(
-                                    bill.source == 'table' ? (bill.tableId ?? 'Table') : 'Takeout',
+                                    bill.source == 'table'
+                                        ? (bill.tableId ?? 'Table')
+                                        : (bill.isDelivery ? 'Delivery' : 'Takeout'),
                                     style: const TextStyle(color: kTextGray, fontSize: 11, fontWeight: FontWeight.w600),
                                   ),
                                 ],

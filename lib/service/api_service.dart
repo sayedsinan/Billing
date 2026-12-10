@@ -396,11 +396,19 @@ class ApiService {
   }
 
   // ── Bills ────────────────────────────────────────────────────────────
-  /// Direct/counter bill built straight from products — no table involved.
-  Future<Map<String, dynamic>>  createDirectBill({
+  /// Direct/counter or delivery bill built straight from products — no table involved.
+  Future<Map<String, dynamic>> createDirectBill({
     required List<Map<String, dynamic>>
     items, // [{productId, qty}] or [{name, qty, rate}]
     String? customerName,
+    String? source, // 'direct' or 'delivery'
+    String? deliveryPhone,
+    String? deliveryAddress,
+    String? deliveryPartner,
+    double deliveryCharge = 0,
+    String? deliveryStatus,
+    String? paymentMethod,
+    String? status,
     double taxRate = 0,
     double discount = 0,
   }) async {
@@ -410,8 +418,37 @@ class ApiService {
         data: {
           'items': items,
           if (customerName != null) 'customerName': customerName,
+          if (source != null) 'source': source,
+          if (deliveryPhone != null && deliveryPhone.isNotEmpty)
+            'deliveryPhone': deliveryPhone,
+          if (deliveryAddress != null && deliveryAddress.isNotEmpty)
+            'deliveryAddress': deliveryAddress,
+          if (deliveryPartner != null && deliveryPartner.isNotEmpty)
+            'deliveryPartner': deliveryPartner,
+          if (deliveryCharge > 0) 'deliveryCharge': deliveryCharge,
+          if (deliveryStatus != null) 'deliveryStatus': deliveryStatus,
+          if (paymentMethod != null) 'paymentMethod': paymentMethod,
+          if (status != null) 'status': status,
           'taxRate': taxRate,
           'discount': discount,
+        },
+      ),
+    );
+    return Map<String, dynamic>.from(data);
+  }
+
+  /// Update delivery status (preparing -> out_for_delivery -> delivered).
+  Future<Map<String, dynamic>> updateDeliveryStatus(
+    String id,
+    String deliveryStatus, {
+    String? deliveryPartner,
+  }) async {
+    final data = await _request(
+      () => _dio.patch(
+        '/bills/$id/delivery-status',
+        data: {
+          'deliveryStatus': deliveryStatus,
+          if (deliveryPartner != null) 'deliveryPartner': deliveryPartner,
         },
       ),
     );
@@ -436,6 +473,8 @@ class ApiService {
   /// Returns the raw bill list plus server-computed totalRevenue/count.
   Future<Map<String, dynamic>> getBills({
     String? status,
+    String? source,
+    String? deliveryStatus,
     String? tableId,
     DateTime? from,
     DateTime? to,
@@ -446,6 +485,8 @@ class ApiService {
         '/bills',
         queryParameters: {
           if (status != null) 'status': status,
+          if (source != null) 'source': source,
+          if (deliveryStatus != null) 'deliveryStatus': deliveryStatus,
           if (tableId != null) 'tableId': tableId,
           if (from != null) 'from': from.toIso8601String(),
           if (to != null) 'to': to.toIso8601String(),

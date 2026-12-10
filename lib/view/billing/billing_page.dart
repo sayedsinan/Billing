@@ -12,6 +12,7 @@ import 'package:test_bill/service/api_service.dart';
 import 'package:test_bill/service/print_service.dart';
 import 'package:test_bill/theme/colors.dart';
 import 'package:test_bill/view/billing/takeout_bill_dialog.dart';
+import 'package:test_bill/view/delivery/delivery_bill_dialog.dart';
 import 'package:test_bill/view/widgets/bill_receipt_preview.dart';
 import 'package:test_bill/view/widgets/inline_qty_control.dart';
 import 'package:test_bill/view/widgets/password_confirm_dialog.dart';
@@ -151,7 +152,7 @@ class _TableOrderPageState extends State<TableOrderPage> {
                         foregroundColor: kOrange,
                         side: const BorderSide(color: kOrange),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                       ),
                       icon: const Icon(Icons.shopping_bag_rounded, size: 18),
                       label: const Text('Takeout Bill', style: TextStyle(fontWeight: FontWeight.w600)),
@@ -159,6 +160,23 @@ class _TableOrderPageState extends State<TableOrderPage> {
                         context: context,
                         barrierDismissible: false,
                         builder: (_) => const TakeoutBillDialog(),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    ElevatedButton.icon(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: kTeal,
+                        foregroundColor: kWhite,
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      ),
+                      icon: const Icon(Icons.delivery_dining_rounded, size: 18),
+                      label: const Text('Delivery', style: TextStyle(fontWeight: FontWeight.w600)),
+                      onPressed: () => showDialog(
+                        context: context,
+                        barrierDismissible: false,
+                        builder: (_) => const DeliveryBillDialog(),
                       ),
                     ),
                   ],

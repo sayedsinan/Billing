@@ -6,6 +6,7 @@ import 'package:test_bill/theme/colors.dart';
 import 'package:test_bill/view/attendance/attendance_page.dart';
 import 'package:test_bill/view/billing/billing_page.dart';
 import 'package:test_bill/view/customers/customers_page.dart';
+import 'package:test_bill/view/delivery/delivery_page.dart';
 import 'package:test_bill/view/login/login_screen.dart';
 import 'package:test_bill/view/mobile/waiter_mobile_page.dart';
 import 'package:test_bill/view/product/product_page.dart';
@@ -16,6 +17,7 @@ import 'package:test_bill/view/stock/stock_page.dart';
 import 'package:test_bill/view/transactions/transactions_page.dart';
 import 'package:test_bill/view/widgets/dashboard_content.dart';
 import 'package:test_bill/view/widgets/nav_tile.dart';
+import 'package:test_bill/view/widgets/password_confirm_dialog.dart';
 import 'package:test_bill/view/widgets/top_bar.dart';
 
 import '../core/constants/colors.dart';
@@ -31,6 +33,22 @@ class _HomePageState extends State<HomePage> {
   int _selectedIndex = 0;
   bool _sidebarCollapsed = false;
   final AuthController _authController = Get.find<AuthController>();
+
+  static const int _employeesTabIndex = 9;
+
+  Future<void> _onNavTap(int index) async {
+    if (index == _selectedIndex) return;
+    if (index == _employeesTabIndex) {
+      final verified = await PasswordConfirmDialog.verify(
+        context,
+        title: 'Employee Management',
+        message: 'Enter your Edit & Delete password to access Employee Management.',
+        confirmLabel: 'Unlock',
+      );
+      if (!verified || !mounted) return;
+    }
+    setState(() => _selectedIndex = index);
+  }
 
   void _confirmLogout() {
     showDialog(
@@ -204,7 +222,7 @@ class _HomePageState extends State<HomePage> {
                         item: item,
                         selected: selected,
                         collapsed: _sidebarCollapsed,
-                        onTap: () => setState(() => _selectedIndex = i),
+                        onTap: () => _onNavTap(i),
                       );
                     },
                   ),
@@ -313,14 +331,15 @@ class _HomePageState extends State<HomePage> {
                     children: const [
                       DashboardContent(),  // Index 0
                       TableOrderPage(),    // Index 1
-                      StockPage(),         // Index 2
-                      ReportsPage(),       // Index 3
-                      CashRegisterPage(),  // Index 4
-                      CustomersPage(),     // Index 5
-                      ProductsPage(),      // Index 6
-                      TransactionsPage(),  // Index 7
-                      AttendancePage(),    // Index 8
-                      SettingsPage(),      // Index 9
+                      DeliveryPage(),      // Index 2
+                      StockPage(),         // Index 3
+                      ReportsPage(),       // Index 4
+                      CashRegisterPage(),  // Index 5
+                      CustomersPage(),     // Index 6
+                      ProductsPage(),      // Index 7
+                      TransactionsPage(),  // Index 8
+                      AttendancePage(),    // Index 9
+                      SettingsPage(),      // Index 10
                     ],
                   ),
                 ),

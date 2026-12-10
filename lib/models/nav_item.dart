@@ -10,6 +10,7 @@ class NavItem {
 const kNavItems = [
   NavItem(Icons.home_rounded, 'Dashboard'),
   NavItem(Icons.receipt_long_rounded, 'Billing',),
+  NavItem(Icons.delivery_dining_rounded, 'Delivery'),
   NavItem(Icons.inventory_2_rounded, 'Stock'),
   NavItem(Icons.bar_chart_rounded, 'Reports'),
   NavItem(Icons.account_balance_wallet_rounded, 'Register Float'),
